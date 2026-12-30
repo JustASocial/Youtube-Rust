@@ -1,0 +1,67 @@
+Нет папки|Folder not found
+Нет доступа|Access denied
+Не найден LocalAppData|LocalAppData not found
+Введите полный путь к папке приложения|Enter a full path to the application folder
+Выберите пустую папку. Чужие файлы не будут заменены.|Select an empty folder. Existing files will be left untouched.
+Запустите установщик из папки Release|Run the installer from the Release folder
+Ошибка проверки|Verification failed for
+Закройте YouTube и повторите установку|Close YouTube and try installing again
+Нет отметки установленной копии|Could not verify the installed copy
+Закройте YouTube и повторите удаление|Close YouTube and try uninstalling again
+Установленный файл изменён. Повторите установку.|The installed file has changed. Please reinstall.
+Недоступно|Unavailable
+Уже выполняется операция|An operation is already in progress
+Не удалось проверить запросы|Could not verify requests
+Фильтр отключён|The filter is disabled
+Расширение не найдено|Extension not found
+WebView2 отклонил пакет|WebView2 rejected the package
+Нет данных расширения|Missing extension data
+Нет профиля|Profile not found
+WebView2 не ответил|WebView2 did not respond
+Неизвестный формат Enhancer|Unknown Enhancer format
+Нет обработчика установки Enhancer|Enhancer installation handler not found
+Неизвестный обработчик Enhancer|Unknown Enhancer handler
+Не найдена инициализация Enhancer|Enhancer initialization not found
+Изменён сценарий установки Enhancer|The Enhancer installation script has changed
+Неизвестный пакет|Unknown package
+Нет ID|Missing ID
+Не удалось установить часть расширений. Повторите в меню расширений.|Some extensions could not be installed. Retry in Extensions.
+Список|List
+Расширение больше не найдено в профиле|The extension is no longer available in this profile
+Загрузки|Downloads
+Сначала проверьте расширение|Review the extension first
+Пакет изменился|The package has changed
+Настроек нет|No settings available
+Настройки|Settings
+Неизвестная операция|Unknown operation
+Не удалось открыть YouTube. Проверьте WebView2 и права записи в папку приложения.|Could not open YouTube. Check WebView2 and write permissions for the app folder.
+Сначала запустите видео на YouTube.|Start playing a YouTube video first.
+Не удалось открыть видео в отдельном окне.|Could not open picture-in-picture.
+Меню закрыто|Menu closed
+Доступ запрещён|Access denied
+Google Chrome не найден|Google Chrome not found
+Нажмите Win + K для трансляции экрана|Press Win + K to cast your screen
+Окно закрыто|Window closed
+Сначала откройте страницу YouTube|Open a YouTube page first
+Команда не поддерживается|Unsupported command
+Язык не поддерживается|Unsupported language
+Нет значка PNG для закрепления|No PNG icon available to pin
+Значок слишком большой|Icon too large
+Неподдерживаемый тип PNG|Unsupported PNG format
+Можно закрепить до 8 расширений|You can pin up to 8 extensions
+Вставьте ссылку на расширение или его ID|Paste an extension URL or ID
+Нужна ссылка из Chrome Web Store|Enter a Chrome Web Store URL
+В ссылке нет ID расширения|The link has no extension ID
+Google не вернул пакет CRX3|Google did not return a CRX3 package
+Повреждён заголовок CRX|Invalid CRX header
+Идентификатор пакета не совпадает|The package ID does not match
+Не подтверждена подпись Chrome Web Store|Could not verify the Chrome Web Store signature
+Проверка подписи CRX3 не пройдена|CRX3 signature verification failed
+Пакет больше 100 МБ|Package exceeds 100 MB
+Слишком много файлов|Too many files
+Недопустимый путь в ZIP|Invalid ZIP path
+Небезопасный путь в ZIP|Unsafe ZIP path
+Распакованный пакет больше 300 МБ|Extracted package exceeds 300 MB
+Слишком большой manifest.json|The manifest.json file is too large
+Фильтр рекламы YouTube и Google|YouTube and Google ad filter
+Расширение|Extension

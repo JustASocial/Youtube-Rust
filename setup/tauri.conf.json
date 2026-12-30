@@ -1,0 +1,20 @@
+{
+  "productName": "YouTube Setup",
+  "version": "1.0.0",
+  "identifier": "local.youtube.setup",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; object-src 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icon.ico"
+    ]
+  }
+}

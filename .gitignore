@@ -1,0 +1,12 @@
+/target
+/Release
+/desktop/packages
+/desktop/gen
+/setup/gen
+/desktop/icons/icons.bin
+/ui/*.en.html
+/ui/*.en.js
+__pycache__/
+/qa
+*.log
+

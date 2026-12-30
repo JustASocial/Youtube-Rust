@@ -1,0 +1,99 @@
+<div align="center">
+
+# YouTube for Windows
+
+**The real YouTube website in a compact Windows window.**
+
+Rust &nbsp; / &nbsp; Tauri 2 &nbsp; / &nbsp; WebView2 &nbsp; / &nbsp; Windows x64
+
+[Build](#build-from-source) &nbsp; · &nbsp; [Extensions](#extensions) &nbsp; · &nbsp; [Shortcuts](#keyboard-shortcuts) &nbsp; · &nbsp; [Storage](#your-data)
+
+</div>
+
+---
+
+The 25-pixel title bar holds navigation, window controls and the extensions you pin. The rest of the window belongs to [youtube.com](https://www.youtube.com/). YouTube handles playback, recommendations, sign-in and the language of the site.
+
+The toolbar is painted with Win32 GDI. A separate local webview opens only when you need the menu or extension manager. Minimizing the window requests WebView2's low-memory mode. Actual memory use depends on the page, video quality, extensions and WebView2 runtime.
+
+## Build from source
+
+This repository ships source code. The Windows build produces a portable folder and a per-user installer.
+
+| Requirement | Used for |
+| --- | --- |
+| [Rust stable](https://rustup.rs/) with the Windows GNU x64 toolchain and [MinGW-w64](https://www.mingw-w64.org/) | Compiling both executables and Windows resources |
+| [Python 3.10+](https://www.python.org/downloads/windows/) with Pillow and resvg-py | Preparing icons, language resources and extension packages |
+| [PowerShell 7](https://github.com/PowerShell/PowerShell) | Running the release script |
+| [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) | Running the app and installer |
+
+Open PowerShell with MinGW-w64 on your PATH.
+
+```powershell
+git clone https://github.com/JustASocial/Youtube-Rust.git
+Set-Location Youtube-Rust
+rustup toolchain install stable-x86_64-pc-windows-gnu
+rustup override set stable-x86_64-pc-windows-gnu
+python -m pip install Pillow resvg-py
+.\release.ps1
+```
+
+The first build downloads Cargo dependencies and five upstream packages. [prepare.py](prepare.py) checks their SHA-256 digests before use. If the Chrome Web Store has replaced a version, the build stops. Review the upstream changes before updating a pin. The filter generator also checks its uBO Lite input.
+
+| Output | How to use it |
+| --- | --- |
+| `Release/Portable/YouTube.exe` | Keep the portable folder together in a writable location. |
+| `Release/YouTubeSetup.exe` | Run to install or update for the current Windows user. |
+| `Release/SHA256.txt` | Check the packaged files against the local build. |
+
+Keep **WebView2Loader.dll** beside each executable. The installer embeds the compiled app and verifies the files it writes.
+
+## Extensions
+
+Open the puzzle menu to enable, disable, pin or remove extensions. Reload YouTube after changing a content script.
+
+| Included on first launch | Purpose |
+| --- | --- |
+| [SponsorBlock](https://chromewebstore.google.com/detail/mnjggcdmjocbbbhaepdhchncahnbgone) | Skip community-marked video segments |
+| [Return YouTube Dislike](https://returnyoutubedislike.com/) | Show estimated dislike counts |
+| [Picture-in-Picture by Google](https://chromewebstore.google.com/detail/hkgfoiooedgoejojocmhlaklaeopbecg) | Watch in a floating window |
+| [Enhancer for YouTube](https://chromewebstore.google.com/detail/ponfpcnoihfmfllpaingbgckeeldkhle) | Add player controls. The app removes automatic setup tabs from its own unpacked copy. |
+| [YouTube and Google ad filter](filter/) | Apply selected uBO Lite network rules, cosmetic filters and player response filtering |
+
+The filter targets YouTube and Google ads. It cannot guarantee ad-free playback. Its source and GPL-3.0 license are packaged with the extension. See [filter provenance](filter/SOURCE.txt) and the [upstream uBO Lite project](https://github.com/uBlockOrigin/uBOL-home).
+
+**From Chrome or Edge** · Select a profile and extension under **Chrome and Edge**. Import copies extension files into the app. Export saves them under `Downloads/YouTube Extensions`. Settings, cookies and passwords stay in the original browser.
+
+**From the Chrome Web Store** · Paste a listing URL or extension ID under **Store**, review permissions, then install. The app verifies the CRX3 package and loads an unpacked copy into WebView2. Repeat the installation to update it. Browser-specific APIs and toolbar actions may be unavailable in WebView2.
+
+## Keyboard shortcuts
+
+| Action | Keys |
+| --- | --- |
+| App menu | <kbd>Alt</kbd> + <kbd>F</kbd> |
+| Extensions | <kbd>Alt</kbd> + <kbd>E</kbd> |
+| Picture-in-picture | <kbd>Alt</kbd> + <kbd>P</kbd> |
+| Full screen | <kbd>F11</kbd> |
+| Zoom in, out or reset | <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd> |
+| Print | <kbd>Ctrl</kbd> + <kbd>P</kbd> |
+
+## Your data
+
+The app stores its profile and settings in `Data` alongside the executable. Close the app before moving the folder. Uninstalling preserves the profile. Keep it private, as it can contain signed-in sessions.
+
+The app and installer use Russian on Russian-language Windows and English everywhere else. Pass `--lang=ru` or `--lang=en` for one launch. Change the shell theme under **About this app**.
+
+<details>
+<summary><strong>Source map</strong></summary>
+
+| Directory | Contents |
+| --- | --- |
+| [desktop](desktop/) | Native toolbar, WebView2 integration and extension management |
+| [setup](setup/) | Tauri installer, shortcuts and uninstall registration |
+| [ui](ui/) | Local HTML, CSS, JavaScript, Roboto Flex and Material Symbols |
+| [filter](filter/) | Focused MV3 filter and rule generator |
+
+The UI resources include the [Roboto Flex license](ui/OFL.txt) and the [Material icons license](ui/Apache.txt). Third-party extensions are downloaded at build time and remain subject to their own terms.
+
+</details>
+

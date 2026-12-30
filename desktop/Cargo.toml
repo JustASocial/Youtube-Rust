@@ -1,0 +1,33 @@
+[package]
+name = "youtube-desktop"
+version = "1.0.0"
+edition = "2021"
+build = "build.rs"
+[[bin]]
+name = "YouTube"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+tauri.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+dirs.workspace = true
+windows-sys.workspace = true
+windows = "0.62"
+webview2-com = "0.39"
+open = "5"
+arboard = {version="3", default-features=false}
+zip = {version="9.9",default-features=false, features=["deflate-flate2-zlib-rs"]}
+ureq = "2.12"
+base64 = "0.22"
+sha2 = "0.10"
+ring = "0.17"
+prost = "0.14"
+tokio = {version="1", features=["sync","time"]}
+tempfile = "3"
+png = "0.18"
+

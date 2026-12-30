@@ -1,0 +1,87 @@
+Назад|Back
+Закрыть|Close
+Фильтр рекламы YouTube и Google|YouTube and Google ad filter
+Picture-in-Picture от Google|Picture-in-Picture by Google
+О приложении|About this app
+Копировать ссылку|Copy link
+Открыть в Chrome|Open in Chrome
+Размер текста|Text size
+Уменьшить|Zoom out
+Сбросить масштаб|Reset zoom
+Увеличить|Zoom in
+На весь экран|Full screen
+Печать|Print
+Найти и изменить|Find and edit
+Трансляция|Cast
+Удалить приложение «YouTube»|Uninstall YouTube
+Открыть папку YouTube|Open YouTube folder
+Оболочка для youtube.com на Rust, Tauri и Microsoft Edge WebView2.|A desktop wrapper for youtube.com built with Rust, Tauri and Microsoft Edge WebView2.
+Профиль и настройки находятся в папке Data рядом с программой.|Your profile and settings are stored in the Data folder next to the app.
+Тёмная тема|Dark theme
+Светлая тема|Light theme
+Расширения|Extensions
+Картинка в картинке|Picture-in-picture
+Папка приложения|App folder
+Найти на странице|Find on page
+Предыдущее|Previous
+Следующее|Next
+Выделить всё|Select all
+Копировать выделенное|Copy selection
+Удалить YouTube?|Uninstall YouTube?
+Откроется программа удаления. Профиль, история и настройки останутся в папке Data.|The uninstaller will open. Your profile, history and settings will stay in the Data folder.
+Отмена|Cancel
+Продолжить|Continue
+Установлены|Installed
+Chrome и Edge|Chrome and Edge
+Магазин|Store
+Открепить от шапки|Unpin from toolbar
+Закрепить в шапке|Pin to toolbar
+Включено|Enabled
+Выключено|Disabled
+Настройки|Settings
+Откройте магазин в браузере и скопируйте ссылку на расширение. Перед установкой проверьте его разрешения.|Open the store in your browser and copy the extension link. Review the permissions before installing.
+Открыть магазин|Open store
+Ссылка или ID расширения|Extension URL or ID
+Проверить пакет|Review package
+Поддерживаются совместимые расширения WebView2. Обновление выполняется повторной установкой.|Only WebView2-compatible extensions are supported. Reinstall an extension to update it.
+Читаем список расширений…|Loading extensions…
+Нет установленных расширений.|No extensions installed.
+Восстановить|Restore
+После изменений обновите страницу YouTube.|Reload YouTube to apply changes.
+Импорт копирует файлы расширения в YouTube. Экспорт сохраняет их в «Загрузки / YouTube Extensions». Личные данные не переносятся.|Import copies extension files into YouTube. Export saves them to Downloads / YouTube Extensions. Personal data stays in your browser.
+Экспорт в папку загрузок|Export to Downloads
+Импорт|Import
+В локальных профилях Chrome и Edge расширений не найдено.|No extensions found in local Chrome or Edge profiles.
+Удалить «|Remove “
+» из YouTube?|” from YouTube?
+Проверка пакета…|Checking package…
+Запрашиваемые разрешения|Requested permissions
+Устанавливайте только доверенные расширения. Существующая версия будет заменена.|Only install extensions you trust. This replaces any existing version.
+Нет|None
+Файлы сохранены в|Files saved to
+Закреплено в шапке|Pinned to toolbar
+Значок откреплён|Unpinned from toolbar
+Изменения сохранены. Обновите страницу для применения.|Changes saved. Reload the page to apply them.
+Ссылка скопирована|Link copied
+Сменить тему|Switch theme
+Свернуть|Minimize
+Установка YouTube|Install YouTube
+Выбрать папку|Choose folder
+Создать ярлык на рабочем столе|Create a desktop shortcut
+Удаление файлов программы…|Removing application files…
+Копирование и проверка файлов…|Copying and verifying files…
+YouTube удалён|YouTube uninstalled
+YouTube установлен|YouTube installed
+Профиль сохранён|Profile saved
+Всё готово к первому запуску|Ready to launch
+Оставшиеся служебные файлы будут удалены после закрытия окна. Данные профиля останутся в папке Data.|Remaining setup files will be removed when you close this window. Your profile will stay in the Data folder.
+Готово|Done
+Открыть YouTube|Open YouTube
+Версия|Version
+МБ без профиля|MB excluding profile
+Закройте YouTube. Приложение и ярлыки будут удалены. Расширения, настройки и данные входа останутся в папке Data.|Close YouTube first. The app and shortcuts will be removed. Extensions, settings and sign-in data will stay in the Data folder.
+При первом запуске установятся фильтр рекламы YouTube и Google, SponsorBlock, Return YouTube Dislike, Picture-in-Picture от Google и Enhancer for YouTube.|The first launch installs the YouTube and Google ad filter, SponsorBlock, Return YouTube Dislike, Picture-in-Picture by Google and Enhancer for YouTube.
+Обновление YouTube|Update YouTube
+Установить|Install
+Обновить|Update
+Удалить|Remove

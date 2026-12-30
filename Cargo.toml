@@ -1,0 +1,23 @@
+[workspace]
+members = ["desktop","setup"]
+resolver = "2"
+
+[workspace.dependencies]
+tauri = { version = "2.13.1", features = ["unstable", "custom-protocol"] }
+tauri-build = "2.8"
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+anyhow = "1"
+dirs = "6"
+windows-sys = {version="0.61", features=["Win32_UI_WindowsAndMessaging","Win32_UI_Controls","Win32_UI_Shell","Win32_UI_Input_KeyboardAndMouse","Win32_Graphics_Gdi","Win32_System_LibraryLoader","Win32_System_Threading","Win32_Storage_FileSystem"]}
+
+[profile.release]
+strip = true
+panic = "abort"
+opt-level = 3
+codegen-units = 8
+
+[profile.release.package.youtube-setup]
+opt-level = 1
+codegen-units = 16
+

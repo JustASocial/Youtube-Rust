@@ -1,0 +1,13 @@
+{
+ "manifest_version": 3,
+ "name": "Фильтр рекламы YouTube и Google",
+ "version": "1.0.0",
+ "icons": {"96":"shield.png"},
+ "description": "Специализированный набор сетевых правил uBO Lite и фильтров видеоплеера.",
+ "permissions": ["declarativeNetRequest"],
+ "declarative_net_request": { "rule_resources": [{"id":"ads","enabled":true,"path":"rules.json"}] },
+ "content_scripts": [
+  {"matches":["https://*.youtube.com/*","https://*.youtube-nocookie.com/*"],"run_at":"document_start","all_frames":true,"world":"MAIN","js":["player.js"],"css":["youtube.css"]},
+  {"matches":["https://www.google.com/search*"],"run_at":"document_start","css":["google.css"]}
+ ]
+}

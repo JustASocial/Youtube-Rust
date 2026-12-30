@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>YouTube</title>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="setup.css"><script defer src="setup.js"></script></head>
+<body>
+<header class="flex" id="drag"><span class="grow">YouTube</span>
+<button class="icon clear" id="theme" title="Сменить тему" aria-label="Сменить тему"><i aria-hidden="true">contrast</i></button>
+<button class="icon clear" id="min" title="Свернуть" aria-label="Свернуть"><i aria-hidden="true">remove</i></button>
+<button class="icon clear" id="close" title="Закрыть" aria-label="Закрыть"><i aria-hidden="true">close</i></button></header>
+<main><section class="stack">
+<div class="intro flex"><div class="tile center"><i id="glyph" aria-hidden="true">install_desktop</i></div><div><h1 id="title">Установка YouTube</h1><p id="subtitle"></p></div></div>
+<div class="group pad stack" id="settings">
+<label for="path" id="location">Папка приложения</label>
+<div class="flex"><input type="text" id="path" spellcheck="false"><button class="icon" aria-label="Выбрать папку" title="Выбрать папку" id="browse"><i aria-hidden="true">folder_open</i></button></div>
+<label class="flex" id="shortcut"><input type="checkbox" id="desktop" checked>Создать ярлык на рабочем столе</label>
+</div>
+<p id="info"></p>
+<div id="status" role="status" hidden class="status"></div>
+</section></main>
+<footer class="actions"><button id="cancel" class="clear">Отмена</button><button id="go" class="primary" disabled>Установить</button></footer>
+</body></html>
