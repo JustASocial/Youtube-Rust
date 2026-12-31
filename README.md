@@ -26,7 +26,7 @@ WebView2 reuses its HTTP disk cache and compiled JavaScript. The shell remembers
 
 ## Build from source
 
-For a prebuilt copy, extract the entire **Portable** or **Setup** ZIP from [Releases](https://github.com/JustASocial/Youtube-Rust/releases). To compile both executables yourself, follow the steps below.
+For a prebuilt copy, download the **Portable** or **Setup** EXE from [Releases](https://github.com/JustASocial/Youtube-Rust/releases). To compile both executables yourself, follow the steps below.
 
 | Requirement | Used for |
 | --- | --- |
@@ -50,11 +50,11 @@ The first build downloads Cargo dependencies and five upstream packages. [prepar
 
 | Output | How to use it |
 | --- | --- |
-| `Release/Portable/YouTube.exe` | Keep the portable folder together in a writable location. |
+| `Release/Portable/YouTube.exe` | Run directly in a writable folder. |
 | `Release/YouTubeSetup.exe` | Run to install or update for the current Windows user. |
 | `Release/SHA256.txt` | Check the packaged files against the local build. |
 
-Keep **WebView2Loader.dll** beside each executable. The installer embeds the compiled app and verifies the files it writes.
+Starting with 1.2.1, both executables bundle WebView2Loader.dll and unpack it to the local user cache on first launch. Windows still needs the WebView2 Runtime. The installer embeds the compiled app and verifies the files it writes.
 
 ## Extensions
 

@@ -1,4 +1,7 @@
 #![windows_subsystem = "windows"]
+#[cfg(all(target_env = "gnu", not(debug_assertions)))]
+#[path = "../../loader.rs"]
+mod loader;
 #[path = "../../locale.rs"]
 mod locale;
 use anyhow::{bail, ensure, Context, Result};
@@ -13,11 +16,9 @@ use std::{
 use tauri::{WebviewUrl, WebviewWindowBuilder};
 
 const APP: &[u8] = include_bytes!("../../target/release/YouTube.exe");
-const DLL: &[u8] = include_bytes!("../../target/release/WebView2Loader.dll");
 const MARKER: &[u8] = b"local.youtube.desktop/1";
-const FILES: [&str; 4] = [
+const FILES: [&str; 3] = [
     "YouTube.exe",
-    "WebView2Loader.dll",
     "YouTubeSetup.exe",
     ".installed",
 ];
@@ -98,7 +99,7 @@ fn install(dir: &Path, desktop: bool, register: bool) -> Result<()> {
         "Запустите установщик из папки Release"
     );
     let setup = fs::read(exe)?;
-    let parts: [&[u8]; 4] = [APP, DLL, &setup, MARKER];
+    let parts: [&[u8]; 3] = [APP, &setup, MARKER];
     let staging = dir.join(format!(".setup-{}", std::process::id()));
     fs::create_dir(&staging)?;
     let mut replaced = vec![];
@@ -170,7 +171,7 @@ fn run(v: &tauri::Webview, mode: &str, path: &str, desktop: bool) -> Result<Valu
         "init" => {
             let p = if remove { here()? } else { default_dir()? };
             return Ok(
-                json!({"path":p,"remove":remove,"installed":installed(&p),"size":(APP.len()+DLL.len()+std::env::current_exe()?.metadata()?.len() as usize)/1048576,"version":env!("CARGO_PKG_VERSION")}),
+                json!({"path":p,"remove":remove,"installed":installed(&p),"size":(APP.len()+std::env::current_exe()?.metadata()?.len() as usize)/1048576,"version":env!("CARGO_PKG_VERSION")}),
             );
         }
         "min" => window.minimize()?,

@@ -1,4 +1,7 @@
 #![windows_subsystem = "windows"]
+#[cfg(all(target_env = "gnu", not(debug_assertions)))]
+#[path = "../../loader.rs"]
+mod loader;
 mod bar;
 mod engine;
 mod extensions;

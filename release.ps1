@@ -20,17 +20,21 @@ function Build-ReleaseTarget([string]$Package) {
 Build-ReleaseTarget 'youtube-desktop'
 # The Tauri installer embeds the exact application bytes produced above.
 Build-ReleaseTarget 'youtube-setup'
+foreach ($binary in 'YouTube.exe','YouTubeSetup.exe') {
+    $imports = & objdump -p "target/release/$binary" | Select-String 'DLL Name: WebView2Loader\.dll'
+    if ($LASTEXITCODE -ne 0 -or $imports) {throw "Standalone EXE check failed for $binary"}
+}
 New-Item -ItemType Directory -Force -Path 'Release/Portable' | Out-Null
-Copy-Item -LiteralPath 'target/release/YouTube.exe','target/release/WebView2Loader.dll' -Destination 'Release/Portable' -Force
-Copy-Item -LiteralPath 'target/release/YouTubeSetup.exe','target/release/WebView2Loader.dll' -Destination 'Release' -Force
+Copy-Item -LiteralPath 'target/release/YouTube.exe' -Destination 'Release/Portable' -Force
+Copy-Item -LiteralPath 'target/release/YouTubeSetup.exe' -Destination 'Release' -Force
 $validation=Join-Path $PSScriptRoot ('target/Проверка сборки '+[guid]::NewGuid().ToString('N'))
 $installer=Start-Process -FilePath "$PSScriptRoot/Release/YouTubeSetup.exe" -WindowStyle Hidden -ArgumentList ('--verify "'+$validation+'"') -PassThru -Wait
 if ($installer.ExitCode -ne 0) {throw 'Installer verification failed'}
-foreach ($file in 'YouTube.exe','WebView2Loader.dll','YouTubeSetup.exe') {
+foreach ($file in 'YouTube.exe','YouTubeSetup.exe') {
     $hash=(Get-FileHash -LiteralPath (Join-Path $validation $file)).Hash
     if ($hash -ne (Get-FileHash -LiteralPath "target/release/$file").Hash) {throw "Mismatch: $file"}
 }
-$paths=@('Portable/YouTube.exe','Portable/WebView2Loader.dll','YouTubeSetup.exe','WebView2Loader.dll')
+$paths=@('Portable/YouTube.exe','YouTubeSetup.exe')
 $paths | ForEach-Object { (Get-FileHash -LiteralPath "Release/$_").Hash+'  '+$_ } | Set-Content -LiteralPath 'Release/SHA256.txt' -Encoding ascii
 Get-Content -LiteralPath 'Release/SHA256.txt'
 

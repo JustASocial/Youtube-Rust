@@ -26,6 +26,6 @@ New-Item -Path $key -Force | Out-Null
 Set-ItemProperty -LiteralPath $key -Name DisplayName -Value 'YouTube Desktop'
 Set-ItemProperty -LiteralPath $key -Name InstallLocation -Value $dir
 Set-ItemProperty -LiteralPath $key -Name DisplayIcon -Value $exe
-Set-ItemProperty -LiteralPath $key -Name DisplayVersion -Value '1.2.0'
+Set-ItemProperty -LiteralPath $key -Name DisplayVersion -Value '1.2.1'
 Set-ItemProperty -LiteralPath $key -Name UninstallString -Value ('"'+(Join-Path $dir 'YouTubeSetup.exe')+'" --uninstall')
 
