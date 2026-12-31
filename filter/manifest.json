@@ -1,13 +1,18 @@
 {
  "manifest_version": 3,
  "name": "Фильтр рекламы YouTube и Google",
- "version": "1.0.0",
+ "version": "1.1.0",
  "icons": {"96":"shield.png"},
- "description": "Специализированный набор сетевых правил uBO Lite и фильтров видеоплеера.",
+ "description": "Site-specific uBO Lite network filters, scriptlets and cosmetic rules for YouTube and Google Search.",
  "permissions": ["declarativeNetRequest"],
  "declarative_net_request": { "rule_resources": [{"id":"ads","enabled":true,"path":"rules.json"}] },
  "content_scripts": [
-  {"matches":["https://*.youtube.com/*","https://*.youtube-nocookie.com/*"],"run_at":"document_start","all_frames":true,"world":"MAIN","js":["player.js"],"css":["youtube.css"]},
-  {"matches":["https://www.google.com/search*"],"run_at":"document_start","css":["google.css"]}
+  {"matches":["https://*.youtube.com/*","https://*.youtube-nocookie.com/*","https://www.google.com/search*"],"run_at":"document_start","all_frames":true,"world":"MAIN","js":["optimal-main.js"]},
+  {"matches":["https://*.youtube.com/*","https://*.youtube-nocookie.com/*","https://www.google.com/search*"],"run_at":"document_start","all_frames":true,"world":"ISOLATED","js":["optimal-isolated.js"]},
+  {"matches":["https://*.youtube.com/*","https://*.youtube-nocookie.com/*"],"run_at":"document_start","all_frames":true,"world":"MAIN","js":["player.js"],"css":["youtube.css","youtube.com.css"]},
+  {"matches":["https://www.youtube.com/*"],"run_at":"document_start","css":["www.youtube.com.css"]},
+  {"matches":["https://m.youtube.com/*"],"run_at":"document_start","css":["m.youtube.com.css"]},
+  {"matches":["https://*.youtube.com/*","https://*.youtube-nocookie.com/*"],"run_at":"document_start","all_frames":true,"world":"ISOLATED","js":["fallback.js"]},
+  {"matches":["https://www.google.com/search*"],"run_at":"document_start","css":["google.css","www.google.com.css"]}
  ]
 }

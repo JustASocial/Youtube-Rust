@@ -215,8 +215,42 @@ fn save_filter(root: &Path, obj: &Value) -> Result<()> {
         obj["id"].as_str().context("Нет ID")?,
     )?)
 }
-pub fn bootstrap(v: tauri::Webview, root: PathBuf) {
-    if fs::read_to_string(root.join("registered")).ok().as_deref() == root.to_str() {
+pub struct Startup {
+    registered: bool,
+    upgrade: bool,
+}
+impl Startup {
+    pub fn defer_navigation(&self) -> bool {
+        !self.registered || self.upgrade
+    }
+}
+pub fn startup(root: &Path) -> Startup {
+    let registered = fs::read_to_string(root.join("registered")).ok().as_deref() == root.to_str();
+    // Respect explicit removal. Inspect the bundled extension alone, not the entire profile.
+    let dir = root.join("Extensions/youtube-filter");
+    let upgrade = package::read(&dir).is_ok_and(|manifest| manifest["version"] == "1.0.0");
+    Startup {
+        registered,
+        upgrade,
+    }
+}
+fn update_filter(v: &tauri::Webview, root: &Path) -> Result<()> {
+    let id = filter_id(root).unwrap_or_default();
+    let rows = engine(v, "list", "")?;
+    let off = rows
+        .as_array()
+        .context("Список")?
+        .iter()
+        .any(|e| e["id"] == id && e["enabled"] == false);
+    let obj = bundle(v, root, "youtube-filter")?;
+    save_filter(root, &obj)?;
+    if off {
+        engine(v, "disable", obj["id"].as_str().context("Нет ID")?)?;
+    }
+    Ok(())
+}
+pub fn bootstrap(v: tauri::Webview, root: PathBuf, setup: Startup) {
+    if setup.registered && !setup.upgrade {
         let enhancer = root.join("Extensions").join(ENHANCER);
         if enhancer.is_dir() && !root.join("quiet-enhancer").exists() {
             std::thread::spawn(move || {
@@ -248,7 +282,11 @@ pub fn bootstrap(v: tauri::Webview, root: PathBuf) {
         let _guard = LOCK.lock().unwrap();
         let mut errors = vec![];
         let first = !root.join("registered").is_file();
-        let mut changed = false;
+        if setup.upgrade {
+            if let Err(e) = update_filter(&v, &root) {
+                errors.push(format!("YouTube filter — {e:#}"));
+            }
+        }
         if first {
             for (key, _) in PACKAGES {
                 match bundle(&v, &root, key) {
@@ -259,14 +297,17 @@ pub fn bootstrap(v: tauri::Webview, root: PathBuf) {
                         if *key == "youtube-filter" {
                             let _ = save_filter(&root, &obj);
                         }
-                        changed = true;
                     }
                     Err(e) => errors.push(format!("{key} — {e:#}")),
                 }
             }
-        } else if let Ok(dir) = folder(&root) {
+        } else if !setup.registered {
+            let dir = root.join("Extensions");
             for file in fs::read_dir(dir).into_iter().flatten().flatten() {
                 let p = file.path();
+                if setup.upgrade && file.file_name() == "youtube-filter" {
+                    continue;
+                }
                 if !p.join("manifest.json").is_file() {
                     continue;
                 }
@@ -275,15 +316,15 @@ pub fn bootstrap(v: tauri::Webview, root: PathBuf) {
                         if file.file_name() == "youtube-filter" {
                             let _ = save_filter(&root, &obj);
                         }
-                        changed = true
                     }
                     Err(e) => errors.push(e.to_string()),
                 }
             }
         }
         let _ = fs::write(root.join("registered"), root.to_string_lossy().as_bytes());
-        if changed {
-            let _ = v.reload();
+        // Extensions now see the very first document. No duplicate load or late reload.
+        if let Err(e) = v.navigate(HOME.parse().unwrap()) {
+            errors.push(e.to_string());
         }
         if !errors.is_empty() {
             let _ = fs::write(root.join("install-errors.txt"), errors.join("\n"));
@@ -456,6 +497,7 @@ fn run(v: &tauri::Webview, root: &Path, op: &str, key: &str) -> Result<Value> {
             }
             tauri::WebviewWindowBuilder::new(v.app_handle(), "options", WebviewUrl::External(u))
                 .data_directory(root.join("Browser"))
+                .additional_browser_args(BROWSER_ARGS)
                 .browser_extensions_enabled(true)
                 .theme(Some(tauri::Theme::Dark))
                 .title(

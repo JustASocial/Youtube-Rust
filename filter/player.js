@@ -1,37 +1,79 @@
-// Scope interception to the initial player object and the two player response endpoints.
-// Never consume a stream twice, modify playback timing or suppress the native skip button.
+// The build puts trimFeed and the response hooks in one private scope.
 (() => {
   const clean = data => {
-    if (data && typeof data === 'object' && data.videoDetails) {
-      for (const key of ['adPlacements','playerAds','adSlots','adBreakHeartbeatParams']) {
+    if (data && typeof data === 'object') {
+      for (const key of ['adPlacements','playerAds','adSlots','adBreakHeartbeatParams','adBreakHeartbeat','adPlaybackTracking','adSlotLoggingData']) {
         if (Object.hasOwn(data,key)) delete data[key];
       }
     }
     return data;
   };
-  let initial = clean(window.ytInitialPlayerResponse);
-  if (!Object.getOwnPropertyDescriptor(window,'ytInitialPlayerResponse')?.configurable &&
-      Object.hasOwn(window,'ytInitialPlayerResponse')) return;
-  Object.defineProperty(window,'ytInitialPlayerResponse',{
-    configurable:true,enumerable:true,get:()=>initial,set:v=>{ initial=clean(v); }
-  });
-  const player = /\/youtubei\/v1\/(?:player|reel\/reel_item_watch)(?:\?|$)/;
-  const adjust = obj => { clean(obj); clean(obj?.playerResponse); return obj; };
+  const api=/\/youtubei\/v1\/(?:player|browse|search|next|reel\/(?:reel_item_watch|reel_watch_sequence)|shorts\/[^/?]+)(?:\?|$)|\/(?:get_watch|watch|playlist)\?.*\bpbj=1/;
+  const marker=/"(?:adPlacements|playerAds|adSlots|adBreakHeartbeatParams|adSlotRenderer|adSlotViewModel|adPlacementRenderer|displayAdRenderer|inFeedAdLayoutRenderer|promoted\w+Renderer|reelPlayerAdRenderer|shortsAdRenderer|searchPyvRenderer)"/;
+  function adjust(obj) {
+    if(!obj || typeof obj!=='object')return obj;
+    try {
+      if(Array.isArray(obj)){
+        for(const row of obj){clean(row?.playerResponse);clean(row?.response?.playerResponse)}
+      }
+      clean(obj);clean(obj.playerResponse);clean(obj.response?.playerResponse);
+      clean(obj.reelWatchEndpoint?.playerResponse);clean(obj.args?.raw_player_response);
+      if(!obj.streamingData || obj.contents)trimFeed(obj);
+    }catch{}
+    return obj;
+  }
+  function watch(name,fn){
+    try{
+      let state=fn(window[name]);
+      const current=Object.getOwnPropertyDescriptor(window,name);
+      if(current && (!current.configurable || current.get || current.set))return;
+      Object.defineProperty(window,name,{configurable:true,enumerable:true,
+        get:()=>state,set:value=>{state=fn(value)}});
+    }catch{}
+  }
+  // The upstream Optimal scriptlets own ytInitialPlayerResponse and JSON.parse.
+  watch('ytInitialData',adjust);
+  const parse=JSON.parse;
+  function scrub(raw){
+    if(typeof raw!=='string'||!marker.test(raw))return raw;
+    try{
+      const n=raw.startsWith(")]}'")?raw.indexOf('\n')+1:0;
+      return raw.slice(0,n)+JSON.stringify(adjust(parse(raw.slice(n))));
+    }catch{return raw}
+  }
   const decode = Response.prototype.json;
   Response.prototype.json = function(...args) {
     const promise = decode.apply(this,args);
-    return player.test(this.url) ? promise.then(adjust) : promise;
+    return api.test(this.url) ? promise.then(adjust) : promise;
   };
   const text = Response.prototype.text;
   Response.prototype.text = function(...args) {
     const promise = text.apply(this,args);
-    if (!player.test(this.url)) return promise;
-    return promise.then(raw => {
-      if (!/"(?:adPlacements|playerAds|adSlots)"/.test(raw)) return raw;
-      try {
-        const offset = raw.startsWith(")]}'") ? raw.indexOf('\n')+1 : 0;
-        return raw.slice(0,offset)+JSON.stringify(adjust(JSON.parse(raw.slice(offset))));
-      } catch { return raw; }
-    });
+    return api.test(this.url)?promise.then(scrub):promise;
   };
+  const xhr=XMLHttpRequest.prototype;
+  const cache=new WeakMap();
+  for(const name of ['response','responseText']){
+    const desc=Object.getOwnPropertyDescriptor(xhr,name);
+    if(!desc?.get||!desc.configurable)continue;
+    Object.defineProperty(xhr,name,{...desc,get(){
+      const value=desc.get.call(this);
+      if(this.readyState!==4 || !api.test(this.responseURL))return value;
+      if(this.responseType==='json')return adjust(value);
+      if(typeof value!=='string')return value;
+      const last=cache.get(this);
+      if(last?.raw===value)return last.clean;
+      const result=scrub(value);
+      cache.set(this,{raw:value,clean:result});
+      return result;
+    }});
+  }
+  const refresh=()=>{
+    clean(window.ytInitialPlayerResponse);
+    clean(window.ytplayer?.config?.args?.raw_player_response);
+    clean(window.ytplayer?.bootstrapPlayerResponse);
+    clean(window.ytInitialData?.playerResponse);
+  };
+  document.addEventListener('yt-navigate-start',refresh,true);
+  document.addEventListener('DOMContentLoaded',refresh,{once:true});
 })();

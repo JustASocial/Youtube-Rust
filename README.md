@@ -16,6 +16,12 @@ The 25-pixel title bar holds navigation, window controls and the extensions you 
 
 The toolbar is painted with Win32 GDI. A separate local webview opens only when you need the menu or extension manager. Minimizing the window requests WebView2's low-memory mode. Actual memory use depends on the page, video quality, extensions and WebView2 runtime.
 
+### Startup and caching
+
+The window paints before the browser finishes starting. First launch and filter upgrades register the extensions before navigating to YouTube, avoiding a second page load. Later launches go straight to the site.
+
+WebView2 reuses its HTTP disk cache and compiled JavaScript. The shell remembers up to eight public, versioned script and stylesheet paths from the home page for 12 hours and starts preloading them on the next visit. YouTube still controls cache freshness. The shell does not save copies of personalized HTML, account responses or videos for offline replay.
+
 ## Build from source
 
 This repository ships source code. The Windows build produces a portable folder and a per-user installer.
@@ -58,9 +64,11 @@ Open the puzzle menu to enable, disable, pin or remove extensions. Reload YouTub
 | [Return YouTube Dislike](https://returnyoutubedislike.com/) | Show estimated dislike counts |
 | [Picture-in-Picture by Google](https://chromewebstore.google.com/detail/hkgfoiooedgoejojocmhlaklaeopbecg) | Watch in a floating window |
 | [Enhancer for YouTube](https://chromewebstore.google.com/detail/ponfpcnoihfmfllpaingbgckeeldkhle) | Add player controls. The app removes automatic setup tabs from its own unpacked copy. |
-| [YouTube and Google ad filter](filter/) | Apply selected uBO Lite network rules, cosmetic filters and player response filtering |
+| [YouTube and Google ad filter](filter/) | Filter network requests, player responses, feed cards and Shorts |
 
-The filter targets YouTube and Google ads. It cannot guarantee ad-free playback. Its source and GPL-3.0 license are packaged with the extension. See [filter provenance](filter/SOURCE.txt) and the [upstream uBO Lite project](https://github.com/uBlockOrigin/uBOL-home).
+The filter uses the network, site-specific cosmetic and scriptlet layers of [uBO Lite](https://github.com/uBlockOrigin/uBOL-home). The 1.1 build contains 14,587 block rules and 1,165 exceptions scoped to YouTube, embedded YouTube and Google. It bundles 34 relevant scriptlets across both execution worlds. A separate player observer clicks available skip buttons and temporarily speeds up identified ads without seeking the video.
+
+This is an independent, pinned subset. It does not duplicate every feature or update channel of the official extension. Server-inserted ads may still play. See [filter provenance](filter/SOURCE.txt) and [the generator](filter/optimal.py). The source and GPL-3.0 license are packaged with the extension. Existing profiles upgrade the bundled filter automatically and retain its enabled or disabled state.
 
 **From Chrome or Edge** · Select a profile and extension under **Chrome and Edge**. Import copies extension files into the app. Export saves them under `Downloads/YouTube Extensions`. Settings, cookies and passwords stay in the original browser.
 

@@ -17,6 +17,8 @@ use tauri::{
 };
 
 const HOME: &str = "https://www.youtube.com/";
+// Use the same WebView2 environment options for all windows sharing Browser.
+const BROWSER_ARGS: &str = "--disk-cache-size=268435456 --disable-features=msWebOOUI,msPdfOOUI";
 struct State {
     root: PathBuf,
     light: AtomicBool,
@@ -71,17 +73,31 @@ fn start(app: &mut tauri::App) -> anyhow::Result<()> {
         .visible(false)
         .build()?;
     bar::attach(&win)?;
+    // Let Windows paint the actual toolbar while WebView2 starts its processes.
+    win.show()?;
+    bar::repaint(&win);
+    unsafe {
+        windows_sys::Win32::Graphics::Gdi::UpdateWindow(win.hwnd()?.0);
+    }
     let client = win.inner_size()?;
     let top = bar::height(&win);
     let handle = app.handle().clone();
-    let start_url = HOME.parse()?;
+    let setup = extensions::startup(&root);
+    let start_url = if setup.defer_navigation() {
+        "about:blank"
+    } else {
+        HOME
+    }
+    .parse()?;
     let builder = WebviewBuilder::new("site", WebviewUrl::External(start_url))
         .data_directory(root.join("Browser"))
+        .additional_browser_args(BROWSER_ARGS)
+        .initialization_script(include_str!("startup.js"))
         .browser_extensions_enabled(true)
         .disable_drag_drop_handler()
         .background_color(tauri::window::Color(15, 15, 15, 255))
         .on_navigation(|url| {
-            if allowed(url) {
+            if allowed(url) || url.as_str() == "about:blank" {
                 true
             } else {
                 external(url);
@@ -116,9 +132,8 @@ fn start(app: &mut tauri::App) -> anyhow::Result<()> {
         tauri::WindowEvent::CloseRequested { .. } => copy.app_handle().exit(0),
         _ => {}
     });
-    win.show()?;
     view.set_focus()?;
-    extensions::bootstrap(view, root);
+    extensions::bootstrap(view, root, setup);
     Ok(())
 }
 fn main() {

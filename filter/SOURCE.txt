@@ -1,4 +1,5 @@
 GPL-3.0 • Modified subset of uBlock Origin Lite 2026.1228.1533, https://github.com/uBlockOrigin/uBOL-home
-Source lists: EasyList and uBlock filters, as compiled in the Chrome Web Store release.
-This independent build limits network rules to Google ads and YouTube, with local CSS and player response filtering. It is not the official uBO Lite.
+Source lists: uBlock filters, EasyList, EasyPrivacy, Peter Lowe's list, uBlock Badware and URLhaus, as compiled in the Chrome Web Store release.
+Independent site-scoped build using the original uBO Lite scriptlet loaders and selected dispatch tables in MAIN and ISOLATED, plus static network, CSS, player and Shorts filters. Not the official uBO Lite distribution.
+Changes and selection logic are included in build.py and optimal.py. Original scriptlet copyright and license statements are retained.
 Source and generator included. Original input is desktop/packages/ddkjiahejlhfcafbddmgiahcphecmpfh.crx in this workspace.

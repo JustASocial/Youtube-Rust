@@ -1,7 +1,16 @@
 ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-promoted-sparkles-web-renderer,
 ytd-display-ad-renderer, ytd-banner-promo-renderer, ytd-companion-slot-renderer,
 ytd-promoted-video-renderer, #masthead-ad, #player-ads, #panels ytd-ads-engagement-panel-content-renderer,
-ytd-rich-item-renderer:has(ytd-ad-slot-renderer), ytd-reel-video-renderer[is-ad],
+ytd-rich-item-renderer:has(ytd-ad-slot-renderer), ytd-reel-video-renderer[is-ad]:not([is-active]):not([active]),
+yt-ad-slot-view-model, yt-promoted-sparkles-web-view-model, yt-display-ad-view-model,
+ytd-promoted-sparkles-text-search-renderer, ytd-search-pyv-renderer, ytd-carousel-ad-renderer,
+ytd-video-masthead-ad-v3-renderer, ytd-action-companion-ad-renderer, ytd-player-legacy-desktop-watch-ads-renderer,
+ytm-promoted-sparkles-web-renderer, ytm-companion-slot-renderer, ytm-ad-slot-renderer,
+ytm-promoted-video-renderer, ytm-display-ad-renderer, ytm-in-feed-ad-layout-renderer,
+ytd-rich-item-renderer:has(yt-ad-slot-view-model,ytd-promoted-sparkles-web-renderer,ytd-in-feed-ad-layout-renderer),
+ytd-rich-section-renderer:has(> #content > :is(ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer)),
+ytd-watch-next-secondary-results-renderer #relatedads, #panels #ads, #player-ads-container,
+.ytp-ad-overlay-slot, .ytp-ad-image-overlay-container, .ytp-ad-overlay-flyout,
 .ytp-ad-overlay-container, .ytp-ad-image-overlay, .ytp-ad-text-overlay {
   display:none !important;
 }
