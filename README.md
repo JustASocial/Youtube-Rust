@@ -8,13 +8,15 @@ Rust &nbsp; / &nbsp; Tauri 2 &nbsp; / &nbsp; WebView2 &nbsp; / &nbsp; Windows x6
 
 [Build](#build-from-source) &nbsp; · &nbsp; [Extensions](#extensions) &nbsp; · &nbsp; [Shortcuts](#keyboard-shortcuts) &nbsp; · &nbsp; [Storage](#your-data)
 
+**[Download the latest Windows release](https://github.com/JustASocial/Youtube-Rust/releases/latest)**
+
 </div>
 
 ---
 
 The 25-pixel title bar holds navigation, window controls and the extensions you pin. The rest of the window belongs to [youtube.com](https://www.youtube.com/). YouTube handles playback, recommendations, sign-in and the language of the site.
 
-The toolbar is painted with Win32 GDI. A separate local webview opens only when you need the menu or extension manager. Minimizing the window requests WebView2's low-memory mode. Actual memory use depends on the page, video quality, extensions and WebView2 runtime.
+The toolbar is painted with Win32 GDI. A separate local webview opens only when you need the menu or extension manager. The app requests Chromium's low-end device mode and switches WebView2 to a [lower memory target](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_19) when inactive. Switching back restores the normal target. Actual memory use depends on the page, video quality, extensions and WebView2 runtime.
 
 ### Startup and caching
 
@@ -24,7 +26,7 @@ WebView2 reuses its HTTP disk cache and compiled JavaScript. The shell remembers
 
 ## Build from source
 
-This repository ships source code. The Windows build produces a portable folder and a per-user installer.
+For a prebuilt copy, extract the entire **Portable** or **Setup** ZIP from [Releases](https://github.com/JustASocial/Youtube-Rust/releases). To compile both executables yourself, follow the steps below.
 
 | Requirement | Used for |
 | --- | --- |

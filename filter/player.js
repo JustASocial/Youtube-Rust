@@ -62,9 +62,11 @@
       if(this.responseType==='json')return adjust(value);
       if(typeof value!=='string')return value;
       const last=cache.get(this);
-      if(last?.raw===value)return last.clean;
+      if(last?.url===this.responseURL && last.raw===value)return last.clean;
       const result=scrub(value);
-      cache.set(this,{raw:value,clean:result});
+      // Avoid retaining two copies of a multi-megabyte feed on a long-lived XHR.
+      if(value.length<=131072 && result!==value)cache.set(this,{url:this.responseURL,raw:value,clean:result});
+      else cache.delete(this);
       return result;
     }});
   }

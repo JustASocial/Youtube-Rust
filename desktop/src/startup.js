@@ -21,6 +21,9 @@
       const age=Date.now()-time;
       if(!(age>=0 && age<maxAge) || !Array.isArray(paths))return;
       for(const path of paths.slice(0,8)){
+        // Defer player bundles until a video is requested. They are large and
+        // the home page does not always create a player.
+        if(typeof path==='string' && path.startsWith('/s/player/'))continue;
         if(typeof path!=='string' || path.length>240 || !allowed.test(path) || path.includes('..'))continue;
         hint('preload',location.origin+path,path.endsWith('.js')?'script':'style');
       }
@@ -40,7 +43,7 @@
     for(const entry of performance.getEntriesByType('resource')){
       if(!entry.name.startsWith(location.origin+'/s/') || entry.responseStatus>=400)continue;
       const path=entry.name.slice(location.origin.length);
-      if(!allowed.test(path) || path.length>240)continue;
+      if(!allowed.test(path) || path.length>240 || path.startsWith('/s/player/'))continue;
       // Do not keep old builds alive simply because they were preloaded.
       if(entry.initiatorType==='link' && path.endsWith('.js') &&
         !document.querySelector('script[src="'+entry.name+'"],script[src="'+path+'"]'))continue;

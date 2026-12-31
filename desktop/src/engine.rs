@@ -19,10 +19,19 @@ pub fn back(w: &tauri::Window) {
     }
 }
 static MIN: AtomicBool = AtomicBool::new(false);
+static ACTIVE: AtomicBool = AtomicBool::new(true);
+pub fn active(w: &tauri::Window, active: bool) {
+    if ACTIVE.swap(active, Relaxed) != active && !MIN.load(Relaxed) {
+        apply_memory(w, false, !active);
+    }
+}
 pub fn memory(w: &tauri::Window, hidden: bool) {
     if MIN.swap(hidden, Relaxed) == hidden {
         return;
     }
+    apply_memory(w, hidden, hidden || !ACTIVE.load(Relaxed));
+}
+fn apply_memory(w: &tauri::Window, hidden: bool, low: bool) {
     if let Some(v) = w.get_webview("site") {
         let _ = v.with_webview(move |wv| unsafe {
             let ctl = wv.controller();
@@ -31,7 +40,7 @@ pub fn memory(w: &tauri::Window, hidden: bool) {
                 .CoreWebView2()
                 .and_then(|c| c.cast::<ICoreWebView2_19>())
             {
-                let _ = api.SetMemoryUsageTargetLevel(if hidden {
+                let _ = api.SetMemoryUsageTargetLevel(if low {
                     COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW
                 } else {
                     COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL

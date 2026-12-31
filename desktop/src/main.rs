@@ -18,7 +18,7 @@ use tauri::{
 
 const HOME: &str = "https://www.youtube.com/";
 // Use the same WebView2 environment options for all windows sharing Browser.
-const BROWSER_ARGS: &str = "--disk-cache-size=268435456 --disable-features=msWebOOUI,msPdfOOUI";
+const BROWSER_ARGS: &str = "--enable-low-end-device-mode --disk-cache-size=268435456 --disable-features=msWebOOUI,msPdfOOUI";
 struct State {
     root: PathBuf,
     light: AtomicBool,

@@ -112,6 +112,8 @@ unsafe extern "system" fn proc(
     }
     if msg == WM_SIZE {
         engine::memory(w, wp == SIZE_MINIMIZED as usize);
+    } else if msg == WM_ACTIVATE {
+        engine::active(w, (wp & 0xffff) != 0);
     }
     if matches!(
         msg,
